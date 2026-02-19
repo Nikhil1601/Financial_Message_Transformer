@@ -1,0 +1,40 @@
+High level architecture -;
+
+                    ┌───────────────────────┐
+                    │      React Frontend   │
+                    │  (Upload + Viewer UI) │
+                    └───────────┬───────────┘
+                                │ HTTPS
+                                ▼
+                    ┌───────────────────────┐
+                    │   Node.js API Layer   │
+                    │       (NestJS)        │
+                    ├───────────────────────┤
+                    │ Auth Middleware       │
+                    │ File Upload Handler   │
+                    │ XML Validation        │
+                    │ XSLT Transformation   │
+                    │ Logging               │
+                    └───────────┬───────────┘
+                                │
+        ┌───────────────────────┼───────────────────────┐
+        ▼                       ▼                       ▼
+┌──────────────┐       ┌────────────────┐       ┌────────────────┐
+│ PostgreSQL   │       │ File Storage   │       │ Worker Thread  │
+│ (metadata)   │       │ (Local / S3)   │       │ Heavy XSLT     │
+└──────────────┘       └────────────────┘       └────────────────┘
+
+
+ISO2022 tranformatio flow -;
+
+User Upload XML (pain.001)
+          ↓
+XSD Validation (ISO 20022 schema)
+          ↓
+Apply XSLT Mapping
+          ↓
+Generate Target XML (ex: pacs.008)
+          ↓
+Log transformation
+          ↓
+Return Result

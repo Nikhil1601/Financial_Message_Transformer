@@ -1,0 +1,1 @@
+This is a repository in which you can upload an unparsed xml file and a xsl file for a financial message like pacs.008 to generate a parsed financial message. Also, you can upload a xsl and a financial message to generate corresponding unparsed xml.
